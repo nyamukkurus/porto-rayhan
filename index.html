@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rayhan Maulana, S.T. | Junior Penetration Tester & Web Developer</title>
+  <meta name="description" content="Portofolio resmi Rayhan Maulana, S.T. - Lulusan Teknik Informatika UHAMKA. Spesialisasi dalam Vulnerability Assessment (NIST SP 800-115 & OWASP), Web Development (Laravel), dan IT Infrastructure.">
+  <meta name="keywords" content="Rayhan Maulana, Penetration Tester, Cybersecurity, Web Developer, Laravel, MikroTik MTCNA, HCSA, UHAMKA, Teknik Informatika">
+  <meta name="author" content="Rayhan Maulana, S.T.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rayhan Maulana, S.T. | Junior Penetration Tester & Web Developer">
+  <meta property="og:description" content="Portofolio resmi Rayhan Maulana, S.T. - Lulusan Teknik Informatika UHAMKA. Evaluasi Keamanan Web, Laravel, dan Jaringan Komputer.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%200%22%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              dark: '#030712',
+              card: '#0b0f19',
+              border: '#1e293b',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'glow-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.25)',
+            'glow-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    /* Grid Tech Background */
+    .bg-tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Pulse Glow Animation */
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.03); }
+    }
+    .animate-glow-pulse {
+      animation: pulse-subtle 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950 relative overflow-x-hidden min-h-screen">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-400 to-cyan-400 z-50 w-0 transition-all duration-75"></div>
+
+  <!-- Subtle Cyber Grid & Cursor Glow -->
+  <div id="cyber-grid" class="fixed inset-0 pointer-events-none z-0 bg-[linear-gradient(to_right,#1e293b12_1px,transparent_1px),linear-gradient(to_bottom,#1e293b12_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+  <div id="cursor-glow" class="fixed pointer-events-none z-10 w-96 h-96 rounded-full bg-emerald-500/5 blur-3xl transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 opacity-0 hidden sm:block"></div>
+
+  <!-- Background Ambient Glows -->
+  <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0 opacity-70"></div>
+  <div class="fixed top-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none animate-glow-pulse z-0"></div>
+  <div class="fixed bottom-1/3 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none animate-glow-pulse z-0"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 rounded-lg bg-slate-900 border border-emerald-500/30 flex items-center justify-center font-mono font-bold text-emerald-400 group-hover:border-emerald-400 transition-colors shadow-sm shadow-emerald-500/20">
+          RM<span class="text-cyan-400">.</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm tracking-tight text-white group-hover:text-emerald-400 transition-colors">Rayhan Maulana<span class="text-xs text-emerald-400 font-mono ml-1">, S.T.</span></span>
+          <span class="text-[10px] font-mono text-slate-400">Security & Web Engineer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-emerald-400 transition-colors">Tentang</a>
+        <a href="#projects" class="hover:text-emerald-400 transition-colors">Project</a>
+        <a href="#certifications" class="hover:text-emerald-400 transition-colors">Sertifikasi</a>
+        <a href="#skills" class="hover:text-emerald-400 transition-colors">Tech Stack</a>
+        <a href="#contact" class="hover:text-emerald-400 transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="hidden md:flex items-center gap-3">
+                    <a href="assets/docs/CV RAYHAN.pdf" download="CV_Rayhan_Maulana_ST.pdf" class="btn-download-cv w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-500/40 hover:border-emerald-400 text-sm font-mono transition-all shadow-lg">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              <span>Unduh CV</span>
+            </a>
+            <button class="btn-copy-email text-xs font-mono py-2 px-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 hover:border-emerald-500/50 transition-all flex items-center gap-1.5" data-email="rayhanmaulanashodri19@gmail.com" title="Salin Email">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span>Copy Email</span>
+        </button>
+        <a href="#contact" class="text-xs font-semibold py-2 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-md shadow-emerald-500/20">
+          Hubungi Saya
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-900 text-slate-300 hover:text-white border border-slate-800 focus:outline-none" aria-label="Toggle Navigation Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden mt-3 p-4 rounded-2xl bg-slate-900/95 border border-slate-800 backdrop-blur-xl shadow-2xl flex flex-col gap-3">
+      <a href="#about" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Tentang</a>
+      <a href="#projects" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Project</a>
+      <a href="#certifications" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Sertifikasi</a>
+      <a href="#skills" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Tech Stack</a>
+      <a href="#contact" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-slate-800 text-slate-200">Kontak</a>
+      <div class="pt-2 border-t border-slate-800 flex gap-2">
+        <button class="btn-copy-email w-full py-2.5 rounded-lg bg-slate-800 text-xs font-mono text-emerald-400 flex items-center justify-center gap-2" data-email="rayhanmaulanashodri19@gmail.com">
+          <span>📋 Salin Email</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-24">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-[90vh] flex items-center justify-center py-16 px-4 sm:px-8">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Intro & Bio -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left">
+          
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-300 text-xs font-mono mb-6 shadow-sm shadow-emerald-500/10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
+            <span>Open for Work & Collaboration</span>
+          </div>
+
+          <!-- Name & Title -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-3">
+            Rayhan Maulana, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 font-mono">S.T.</span>
+          </h1>
+
+          <div class="flex items-center gap-2 text-base sm:text-lg font-mono text-cyan-400 mb-6 font-semibold flex-wrap">
+            <span>Junior Penetration Tester</span>
+            <span class="text-slate-600">|</span>
+            <span>Web Developer (Laravel)</span>
+            <span class="text-slate-600">|</span>
+            <span>Network & IT Infrastructure</span>
+          </div>
+
+          <!-- Bio Paragraph -->
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+            Lulusan <strong class="text-white font-semibold">Teknik Informatika Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA)</strong> dengan fokus pada evaluasi keamanan aplikasi web (<span class="text-emerald-400 font-mono text-sm">NIST SP 800-115</span> & <span class="text-emerald-400 font-mono text-sm">OWASP</span>), pengembangan sistem informasi berbasis <span class="text-cyan-400 font-mono text-sm">Laravel</span>, serta implementasi infrastruktur jaringan dan sistem pengawasan CCTV.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
+            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/25">
+              <span>Lihat Project</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </a>
+            
+            <a href="assets/docs/CV RAYHAN.pdf" download="CV_Rayhan_Maulana_ST.pdf" class="btn-download-cv w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-500/40 hover:border-emerald-400 text-sm font-mono transition-all shadow-lg">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              <span>Unduh CV</span>
+            </a>
+
+            <button class="btn-copy-email w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/80 text-slate-300 border border-slate-800 hover:border-emerald-500/40 text-sm font-mono transition-all" data-email="rayhanmaulanashodri19@gmail.com">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+              <span>Salin Email</span>
+            </button>
+          </div>
+
+          <!-- Social Links & Location -->
+          <div class="flex items-center gap-6 pt-4 border-t border-slate-800/80 w-full text-slate-400 text-sm">
+            <a href="https://github.com/nyamukkurus" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 flex items-center gap-2 transition-colors">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/rayhan-maulana-323697316/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 flex items-center gap-2 transition-colors">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <div class="flex items-center gap-2 text-slate-400 ml-auto sm:ml-0">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <span>Jakarta Barat, ID</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Terminal Console Widget -->
+        <div class="lg:col-span-5">
+          <div id="terminal-widget" class="rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-md flex flex-col h-[420px]">
+            
+            <!-- Terminal Header -->
+            <div class="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between flex-shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="text-xs font-mono text-slate-400 ml-2">rayhan@sec-lab: ~ (bash)</span>
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-800/40 animate-pulse">ACTIVE CLI</span>
+            </div>
+
+            <!-- Terminal Output History -->
+            <div id="terminal-output" class="p-4 font-mono text-xs sm:text-sm space-y-2.5 text-slate-300 flex-grow overflow-y-auto">
+              <div class="text-emerald-400 font-bold">Secure Terminal v2.6.4 (x86_64-pc-linux-gnu)</div>
+              <p class="text-slate-400">Ketik <code class="text-emerald-300 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">help</code> untuk melihat daftar perintah yang tersedia, atau gunakan tombol shortcut di bawah.</p>
+              <div>
+                <span class="text-emerald-400 font-bold">rayhan@sec-lab:~$</span>
+                <span class="text-white"> whoami</span>
+                <p class="text-slate-400 mt-0.5">Rayhan Maulana, S.T. (Lulusan S1 Teknik Informatika UHAMKA)</p>
+              </div>
+            </div>
+
+            <!-- Quick Command Shortcuts -->
+            <div class="px-3 py-2 bg-slate-950/60 border-t border-slate-800/80 flex flex-wrap gap-1.5 flex-shrink-0">
+              <button class="terminal-shortcut text-[11px] font-mono px-2 py-1 rounded bg-slate-800/80 text-emerald-300 hover:bg-slate-700 transition-colors border border-slate-700/60" data-cmd="help">help</button>
+              <button class="terminal-shortcut text-[11px] font-mono px-2 py-1 rounded bg-slate-800/80 text-cyan-300 hover:bg-slate-700 transition-colors border border-slate-700/60" data-cmd="about">about</button>
+              <button class="terminal-shortcut text-[11px] font-mono px-2 py-1 rounded bg-slate-800/80 text-emerald-300 hover:bg-slate-700 transition-colors border border-slate-700/60" data-cmd="projects">projects</button>
+              <button class="terminal-shortcut text-[11px] font-mono px-2 py-1 rounded bg-slate-800/80 text-cyan-300 hover:bg-slate-700 transition-colors border border-slate-700/60" data-cmd="certs">certs</button>
+              <button class="terminal-shortcut text-[11px] font-mono px-2 py-1 rounded bg-slate-800/80 text-emerald-300 hover:bg-slate-700 transition-colors border border-slate-700/60" data-cmd="stack">stack</button>
+              <button class="terminal-shortcut text-[11px] font-mono px-2 py-1 rounded bg-slate-800/80 text-cyan-300 hover:bg-slate-700 transition-colors border border-slate-700/60" data-cmd="contact">contact</button>
+              <button class="terminal-shortcut text-[11px] font-mono px-2 py-1 rounded bg-slate-800/80 text-red-300 hover:bg-slate-700 transition-colors border border-slate-700/60" data-cmd="clear">clear</button>
+            </div>
+
+            <!-- Terminal Input Form -->
+            <form id="terminal-form" class="px-4 py-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2 flex-shrink-0">
+              <span class="text-emerald-400 font-mono text-xs sm:text-sm font-bold flex-shrink-0">rayhan@sec-lab:~$</span>
+              <input type="text" id="terminal-input" autocomplete="off" placeholder="Ketik perintah (help, projects, certs)..." class="w-full bg-transparent font-mono text-xs sm:text-sm text-white focus:outline-none placeholder-slate-600">
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION ABOUT / RINGKASAN PROFIL -->
+    <section id="about" class="py-20 px-4 sm:px-8 border-t border-slate-900">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-800/40">
+            Profil Profesional
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 tracking-tight">
+            Kombinasi Pengujian Keamanan, Rekayasa Web & Jaringan
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Menjembatani keandalan arsitektur kode web, kepatuhan audit keamanan standar internasional, dan stabilitas infrastruktur jaringan fisik.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Cybersecurity -->
+          <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/90 hover:border-emerald-500/40 transition-all group">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Penetration Testing & Security Audit</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Pengujian kerentanan sistematis berdasarkan kerangka kerja terpercaya <strong>NIST SP 800-115</strong>, <strong>OWASP Top 10</strong>, dan <strong>PTES</strong> menggunakan tool audit seperti Kali Linux, OWASP ZAP, dan Nmap.
+            </p>
+            <span class="text-xs font-mono text-emerald-400">#NIST #OWASP #KaliLinux #PTES</span>
+          </div>
+
+          <!-- Card 2: Web Dev -->
+          <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/90 hover:border-cyan-500/40 transition-all group">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Web Application Development</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Pengembangan aplikasi web berbasis <strong>Laravel (MVC)</strong>, relasional database MySQL, dan integrasi BaaS seperti <strong>Supabase</strong> dengan fokus pada keamanan kode, validasi input, dan antarmuka responsif Tailwind CSS.
+            </p>
+            <span class="text-xs font-mono text-cyan-400">#Laravel #PHP #MySQL #Tailwind #Supabase</span>
+          </div>
+
+          <!-- Card 3: Network & Infra -->
+          <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/90 hover:border-emerald-500/40 transition-all group">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5 group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Network & CCTV Infrastructure</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Konfigurasi router MikroTik RouterOS (MTCNA certified), instalasi kabel terstruktur Cat6, penataan rack, dan implementasi sistem pengawasan IP Camera & NVR Hikvision (HCSA certified).
+            </p>
+            <span class="text-xs font-mono text-emerald-400">#MikroTik #MTCNA #Hikvision #Cabling #VLAN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PROJECTS (LENGKAP DENGAN TAB FILTER) -->
+    <section id="projects" class="py-20 px-4 sm:px-8 border-t border-slate-900 bg-slate-950/70">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-400 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-800/40">
+              Portofolio Proyek
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 tracking-tight">
+              Koleksi Proyek Unggulan & Publikasi
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-2">
+              Menampilkan <span id="project-count" class="text-emerald-400 font-mono font-bold">6</span> proyek dalam pengujian keamanan, rekayasa web, dan infrastruktur fisik.
+            </p>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <!-- Search Input -->
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              </span>
+              <input type="text" id="project-search" placeholder="Cari proyek / tech stack..." class="w-full sm:w-64 pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 text-xs font-mono focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all">
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
+              <button class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" data-filter="all">
+                Semua
+              </button>
+              <button class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-slate-400 border border-slate-800 hover:border-slate-700" data-filter="cybersecurity">
+                Cybersecurity
+              </button>
+              <button class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-slate-400 border border-slate-800 hover:border-slate-700" data-filter="webdev">
+                Web Dev
+              </button>
+              <button class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-slate-400 border border-slate-800 hover:border-slate-700" data-filter="infrastruktur">
+                Infrastruktur
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- PROJECT 1: UHAMKA Vulnerability Assessment -->
+          <div class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/50 hover:shadow-glow-emerald transition-all duration-300" data-category="cybersecurity">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-800/50">
+                  Cybersecurity & Audit
+                </span>
+                <span class="text-xs font-mono text-slate-400">Jurnal IDEALIS</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
+                Web Application Vulnerability Assessment — Portal UHAMKA
+              </h3>
+              <p class="text-xs text-emerald-400 font-mono mb-3">Skripsi Sarjana & Publikasi Jurnal Ilmiah</p>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                Pengujian kerentanan pasif dan evaluasi keamanan sistem informasi portal akademik menggunakan standar <strong class="text-slate-200">NIST SP 800-115</strong> dan <strong class="text-slate-200">OWASP ZAP</strong>. Dipublikasikan pada jurnal nasional IDEALIS.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">NIST SP 800-115</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">OWASP ZAP</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-emerald-300 border border-slate-800">IDEALIS Journal</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 group" data-project-id="proj-1">
+                <span>Lihat Detail Audit</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://jom.fti.budiluhur.ac.id/IDEALIS/article/view/3693" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white" title="Buka Website Jurnal">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: Univ. Muhammadiyah Palembang PTES -->
+          <div class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/50 hover:shadow-glow-emerald transition-all duration-300" data-category="cybersecurity">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-800/50">
+                  Cybersecurity & Audit
+                </span>
+                <span class="text-xs font-mono text-slate-400">PTES Framework</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">
+                Web Security Assessment — Univ. Muhammadiyah Palembang
+              </h3>
+              <p class="text-xs text-emerald-400 font-mono mb-3">Penetration Testing Execution Standard</p>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                Pengujian keamanan aplikasi web terstruktur menggunakan metodologi <strong class="text-slate-200">PTES</strong> dan lingkungan kerja <strong class="text-slate-200">Kali Linux</strong> untuk audit keandalan sistem kampus.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Kali Linux</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">PTES</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Nmap</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 group" data-project-id="proj-2">
+                <span>Lihat Metodologi</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: SORA - Laravel Absensi & Robotik -->
+          <div class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 hover:shadow-glow-cyan transition-all duration-300" data-category="webdev">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-cyan-950/60 text-cyan-300 border border-cyan-800/50">
+                  Web Development
+                </span>
+                <span class="text-xs font-mono text-slate-400">Full-Stack MVC</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">
+                SORA — Sistem Informasi Rekap Absensi & Promosi Robotik
+              </h3>
+              <p class="text-xs text-cyan-400 font-mono mb-3">Laravel, MySQL & Tailwind CSS</p>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                Aplikasi web manajemen konten dan rekapitulasi absensi berbasis <strong class="text-slate-200">CRUD penuh</strong>, role authentication, dan dashboard pelaporan interaktif.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Laravel</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">MySQL</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Tailwind CSS</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 group" data-project-id="proj-3">
+                <span>Lihat Detail Fitur</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://github.com/nyamukkurus" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white" title="GitHub Repo">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJECT 4: QHSE Super App & Mutarjim -->
+          <div class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 hover:shadow-glow-cyan transition-all duration-300" data-category="webdev">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-cyan-950/60 text-cyan-300 border border-cyan-800/50">
+                  Web Development
+                </span>
+                <span class="text-xs font-mono text-slate-400">Open-Source</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">
+                QHSE Super App & Mutarjim
+              </h3>
+              <p class="text-xs text-cyan-400 font-mono mb-3">Cloud Integrations & Supabase BaaS</p>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                Aplikasi web open-source dengan integrasi modern: <strong class="text-slate-200">Supabase</strong> (Database & Auth), pipeline hosting <strong class="text-slate-200">Vercel & Railway</strong>, serta automasi <strong class="text-slate-200">EmailJS</strong>.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Supabase</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Vercel</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Railway</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">EmailJS</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 group" data-project-id="proj-4">
+                <span>Arsitektur & Deploy</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://github.com/nyamukkurus" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white" title="GitHub Repo">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- PROJECT 5: CCTV & Wi-Fi Gedung 3 Lantai -->
+          <div class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/50 hover:shadow-glow-emerald transition-all duration-300" data-category="infrastruktur">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-800/50">
+                  Network & IT Infrastructure
+                </span>
+                <span class="text-xs font-mono text-slate-400">Gedung 3 Lantai</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">
+                Infrastruktur CCTV 20 Titik & Ekspansi Wi-Fi Gedung
+              </h3>
+              <p class="text-xs text-emerald-400 font-mono mb-3">Hikvision NVR/IPC & Structured Cabling</p>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                Perancangan topologi, penarikan kabel terstruktur Cat6, konfigurasi 20 titik IP Camera/NVR Hikvision, serta eliminasi dead-zone sinyal Wi-Fi di gedung 3 lantai.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-emerald-300 border border-slate-800">Hikvision NVR/IPC</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-emerald-300 border border-slate-800">Structured Cabling</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">VLAN Segment</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 group" data-project-id="proj-5">
+                <span>Lihat Topologi & Setup</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PROJECT 6: BAZNAS (BAZIS) DKI Jakarta -->
+          <div class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 hover:shadow-glow-cyan transition-all duration-300" data-category="webdev">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-cyan-950/60 text-cyan-300 border border-cyan-800/50">
+                  Web Development
+                </span>
+                <span class="text-xs font-mono text-slate-400">Internship Project</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">
+                Frontend Web Development — BAZNAS (BAZIS) DKI Jakarta
+              </h3>
+              <p class="text-xs text-cyan-400 font-mono mb-3">Pengembangan Antarmuka Publik Instansi</p>
+              <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                Pengembangan antarmuka website yang responsif dan aksesibel bagi ribuan pengguna selama periode magang di Badan Amil Zakat Nasional (BAZIS) DKI Jakarta.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">Responsive UI</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">JavaScript</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-cyan-300 border border-slate-800">HTML5/CSS3</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+              <button class="open-modal-btn text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 group" data-project-id="proj-6">
+                <span>Lihat Pengalaman Magang</span>
+                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+              <a href="https://baznasbazisdki.id" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white" title="Website BAZNAS DKI">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION SERTIFIKASI & KOMPETENSI -->
+    <section id="certifications" class="py-20 px-4 sm:px-8 border-t border-slate-900">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-800/40">
+            Kredensial & Kualifikasi
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 tracking-tight">
+            Sertifikasi Profesional Resmi
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">
+            Validasi kompetensi teknis di bidang jaringan komputer, pengawasan keamanan fisik, dan teknologi informasi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Sertifikasi 1: MTCNA -->
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-400/50 hover:shadow-glow-emerald transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">
+                MT
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">MikroTik Academy</span>
+              <h3 class="text-lg font-bold text-white mt-1 mb-2">MTCNA</h3>
+              <p class="text-xs text-slate-300 font-medium mb-3">MikroTik Certified Network Associate</p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Kompetensi routing statik/dinamis, firewall filtering & NAT, bandwidth queueing, bridge, dan konfigurasi wireless MikroTik RouterOS.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span>Verified Associate</span>
+              <span class="text-slate-500">Network Eng.</span>
+            </div>
+          </div>
+
+          <!-- Sertifikasi 2: BNSP -->
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-400/50 hover:shadow-glow-cyan transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono font-bold mb-4">
+                BNSP
+              </div>
+              <span class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">Standar Nasional</span>
+              <h3 class="text-lg font-bold text-white mt-1 mb-2">Junior TKJ</h3>
+              <p class="text-xs text-slate-300 font-medium mb-3">Junior Teknik Komputer dan Jaringan</p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Sertifikasi kompetensi nasional Badan Nasional Sertifikasi Profesi (BNSP) untuk perakitan PC, instalasi sistem operasi, dan pengkabelan LAN.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-cyan-400">
+              <span>SKKNI Terakreditasi</span>
+              <span class="text-slate-500">IT Hardware & LAN</span>
+            </div>
+          </div>
+
+          <!-- Sertifikasi 3: HCSA-HACE -->
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-400/50 hover:shadow-glow-emerald transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">
+                HIK
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">Hikvision Global</span>
+              <h3 class="text-lg font-bold text-white mt-1 mb-2">HCSA-HACE</h3>
+              <p class="text-xs text-slate-300 font-medium mb-3">Hikvision Certified Security Associate</p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Kualifikasi konfigurasi IP Camera tingkat lanjut, Network Video Recorder (NVR), storage planning, VMS iVMS-4200, dan integrasi access control.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-emerald-400">
+              <span>Security Associate</span>
+              <span class="text-slate-500">CCTV & VMS</span>
+            </div>
+          </div>
+
+          <!-- Sertifikasi 4: MOS -->
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-400/50 hover:shadow-glow-cyan transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono font-bold mb-4">
+                MOS
+              </div>
+              <span class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">Microsoft Official</span>
+              <h3 class="text-lg font-bold text-white mt-1 mb-2">MOS</h3>
+              <p class="text-xs text-slate-300 font-medium mb-3">Microsoft Office Specialist</p>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Kemahiran manajemen dokumen teknis, pengolahan data spreadsheet lanjutan, visualisasi laporan proyek, dan presentasi teknis standar industri.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-cyan-400">
+              <span>Certified Specialist</span>
+              <span class="text-slate-500">Data & Reporting</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION TECH STACK & TOOLS -->
+    <section id="skills" class="py-20 px-4 sm:px-8 border-t border-slate-900 bg-slate-950/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-400 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-800/40">
+            Keahlian Teknis
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 tracking-tight">
+            Tech Stack, Frameworks & Tools
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">
+            Perangkat lunak, sistem operasi, bahasa pemrograman, dan metodologi kerja yang dikuasai secara mendalam.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Category 1: Security & OS -->
+          <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/90 relative">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono text-sm font-bold">
+                01
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Security & OS</h3>
+                <p class="text-xs text-slate-400">Auditing, Testing & Linux Env</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Kali Linux & Garuda Linux</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">Primary OS</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">OWASP ZAP & Burp Suite</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">AppSec Scanner</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">NIST SP 800-115 Standard</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">Methodology</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">PTES (Pen-Testing Standard)</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">Audit Flow</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Nmap, Recon & Footprinting</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">Port Scan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Web & Backend -->
+          <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/90 relative">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
+              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono text-sm font-bold">
+                02
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Web & Backend</h3>
+                <p class="text-xs text-slate-400">Full-Stack & Cloud Services</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Laravel & PHP Modern</span>
+                <span class="text-xs font-mono text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-800/40">MVC & API</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">MySQL Database</span>
+                <span class="text-xs font-mono text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-800/40">Relational</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Tailwind CSS & JavaScript</span>
+                <span class="text-xs font-mono text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-800/40">Modern UI</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Supabase & PostgreSQL BaaS</span>
+                <span class="text-xs font-mono text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-800/40">Cloud BaaS</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Git, GitHub, Vercel & Railway</span>
+                <span class="text-xs font-mono text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-800/40">CI/CD & Deploy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Network & Infra -->
+          <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/90 relative">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono text-sm font-bold">
+                03
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Network & Infra</h3>
+                <p class="text-xs text-slate-400">Networking & Physical Security</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">MikroTik RouterOS</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">MTCNA Level</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Hikvision NVR & IP Cameras</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">HCSA-HACE</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Structured Cabling Cat6 & Rack</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">Physical Infra</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">VLAN, Subnetting & QoS Bandwidth</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">Routing</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-200">Hardware & Network Troubleshooting</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">Diagnostics</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION KONTAK & FOOTER -->
+    <section id="contact" class="py-20 px-4 sm:px-8 border-t border-slate-900 bg-gradient-to-b from-slate-950 to-black">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Left Contact Info -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-800/40">
+                Mari Berdiskusi
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 tracking-tight">
+                Hubungi Saya untuk Peluang Kerja & Kolaborasi
+              </h2>
+              <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
+                Terbuka untuk posisi full-time, kontrak, maupun project-based di bidang <strong class="text-slate-200">Cybersecurity Penetration Testing</strong>, <strong class="text-slate-200">Web Development (Laravel)</strong>, dan <strong class="text-slate-200">Network / IT Infrastructure</strong>.
+              </p>
+
+              <!-- Detail List -->
+              <div class="mt-8 space-y-4">
+                
+                <!-- Email Item -->
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  </div>
+                  <div class="flex-grow min-w-0">
+                    <p class="text-xs text-slate-400 font-mono">Email Pribadi & Profesional</p>
+                    <p class="text-sm font-semibold text-white truncate">rayhanmaulanashodri19@gmail.com</p>
+                  </div>
+                  <button class="btn-copy-email text-xs font-mono text-emerald-400 hover:text-emerald-300 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors flex-shrink-0" data-email="rayhanmaulanashodri19@gmail.com" title="Salin Email">
+                    <span>Salin Email</span>
+                  </button>
+                </div>
+
+                <!-- Location Item -->
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400 font-mono">Lokasi Domisili</p>
+                    <p class="text-sm font-semibold text-white">Jakarta Barat, DKI Jakarta, Indonesia</p>
+                  </div>
+                </div>
+
+                <!-- Education Item -->
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400 font-mono">Pendidikan Terakhir</p>
+                    <p class="text-sm font-semibold text-white">S1 Teknik Informatika (S.T.) — UHAMKA</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="mt-8 pt-6 border-t border-slate-800 flex items-center gap-4">
+              <a href="https://github.com/nyamukkurus" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all flex items-center gap-2 text-xs font-mono">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub Profile</span>
+              </a>
+              <a href="https://www.linkedin.com/in/rayhan-maulana-323697316/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transition-all flex items-center gap-2 text-xs font-mono">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>LinkedIn Profile</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl backdrop-blur-md">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <h3 class="text-xl font-bold text-white">Kirim Pesan Langsung</h3>
+                  <p class="text-xs text-slate-400 mt-1">Formulir siap dihubungkan ke Formspree / EmailJS.</p>
+                </div>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2.5 py-1 rounded-md">
+                  ENCRYPTED TRANSMISSION
+                </span>
+              </div>
+
+              <form id="contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-mono text-slate-300 mb-1.5">Nama Lengkap *</label>
+                    <input type="text" id="contact-name" name="name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm transition-all">
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs font-mono text-slate-300 mb-1.5">Alamat Email *</label>
+                    <input type="email" id="contact-email" name="email" required placeholder="nama@perusahaan.com" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm transition-all">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-subject" class="block text-xs font-mono text-slate-300 mb-1.5">Perihal / Subjek</label>
+                  <input type="text" id="contact-subject" name="subject" placeholder="Tawaran Kerja / Pen-Testing Project / Konsultasi" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm transition-all">
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-xs font-mono text-slate-300 mb-1.5">Pesan Anda *</label>
+                  <textarea id="contact-message" name="message" rows="5" required placeholder="Tuliskan deskripsi peluang pekerjaan atau kerja sama proyek Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm transition-all"></textarea>
+                </div>
+
+                <div class="pt-2">
+                  <button type="submit" id="contact-submit-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                    <span>Kirim Pesan</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div class="mt-20 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+          <div>
+            &copy; 2026 <strong class="text-slate-400">Rayhan Maulana, S.T.</strong> Hak Cipta Dilindungi.
+          </div>
+          <div class="flex items-center gap-4 text-slate-500">
+            <span>Built with Tailwind CSS & Vanilla JS</span>
+            <span>•</span>
+            <span class="text-emerald-400">Cybersecurity Theme</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DETAIL PROJECT -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md">
+    <div id="modal-content" class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 sm:p-8 animate-fadeIn">
+      
+      <!-- Close Button -->
+      <button id="modal-close-btn" class="absolute top-5 right-5 p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors" aria-label="Tutup Modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <!-- Modal Body (diisi secara dinamis oleh main.js) -->
+      <div id="modal-body"></div>
+
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
